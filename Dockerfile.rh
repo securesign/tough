@@ -4,8 +4,21 @@ ENV CGO_ENABLED=1 \
 
 USER root
 
-RUN dnf install -y perl gcc openssl openssl-devel cmake gcc-c++ git curl-minimal unzip cyrus-sasl-devel rust cargo \
-    $(case "$(uname -m)" in ppc64le|s390x) echo clang ;; esac)
+RUN dnf install -y perl gcc openssl openssl-devel cmake gcc-c++ git curl-minimal unzip cyrus-sasl-devel rust cargo && \
+    case "$(uname -m)" in \
+        ppc64le|s390x) \
+            dnf install -y clang || \
+            { mkdir -p /tmp/rpms && \
+              for pkg in clang clang-libs clang-resource-filesystem \
+                         gcc-toolset-15-runtime gcc-toolset-15-gcc-c++; do \
+                  dnf download --destdir=/tmp/rpms "$pkg" 2>/dev/null || true; \
+              done && \
+              rpm -Uvh --nodeps --noscripts /tmp/rpms/*.rpm && \
+              echo "/opt/rh/gcc-toolset-15/root/usr/lib64" > /etc/ld.so.conf.d/gcc-toolset-15.conf && \
+              ldconfig && \
+              rm -rf /tmp/rpms; } \
+            ;; \
+    esac
 
 RUN mkdir /tmp/tuftool
 COPY . /tmp/tuftool
