@@ -10,7 +10,7 @@ RUN dnf install -y perl gcc openssl openssl-devel cmake gcc-c++ git curl-minimal
             dnf install -y clang || \
             { mkdir -p /tmp/rpms && \
               for pkg in clang clang-libs clang-resource-filesystem \
-                         gcc-toolset-15-runtime gcc-toolset-15-gcc-c++; do \
+                         gcc-toolset-15-runtime gcc-toolset-15-gcc gcc-toolset-15-gcc-c++; do \
                   dnf download --destdir=/tmp/rpms "$pkg" 2>/dev/null || true; \
               done && \
               rpm -Uvh --nodeps --noscripts /tmp/rpms/*.rpm && \
