@@ -1,7 +1,7 @@
-FROM --platform=linux/amd64   quay.io/securesign/cli-tuftool@sha256:a13cd375c7b7bb1f4e46a1be14bef578b2044c1777b2f1ce56e31eb47906dcc3 AS build-amd64
-FROM --platform=linux/arm64   quay.io/securesign/cli-tuftool@sha256:0fc0c03222190e560d620f5fc9881fede1b7badf94686869e7b03781cb271e4e AS build-arm64
-FROM --platform=linux/ppc64le quay.io/securesign/cli-tuftool@sha256:2bf2aa88ab75a2cbd9acfb52987a9137c95044453b9165adb7f321a1659a89ed AS build-ppc64le
-FROM --platform=linux/s390x   quay.io/securesign/cli-tuftool@sha256:57a71821207e24f7d49618c66ce89e8c70202b0080b77a931296f99da08813e8 AS build-s390x
+FROM --platform=linux/amd64   quay.io/securesign/cli-tuftool@sha256:89bd043fe2b8f34da222fc09bc79f6e7a0329396bf31d18988b3917c18f71eef AS build-amd64
+FROM --platform=linux/arm64   quay.io/securesign/cli-tuftool@sha256:9867c70fa91c51dd5bdbd16b9a8f0bef3d7820725e0d9659f5e5eb5147e53af5 AS build-arm64
+FROM --platform=linux/ppc64le quay.io/securesign/cli-tuftool@sha256:0f6f0c6d89cc4ae8e63a2ace026f824924f8c842f61846d3ff9f635354e30a1e AS build-ppc64le
+FROM --platform=linux/s390x   quay.io/securesign/cli-tuftool@sha256:b443164c61282304404173a5e92f564edc6a86a4912e32703226fd39486200e3 AS build-s390x
 
 FROM registry.redhat.io/ubi9/go-toolset:latest@sha256:831fdebca4c476fd1346372cb956d3080f9b6f438100c49f88088791dd3f5b92 AS packager
 USER root
