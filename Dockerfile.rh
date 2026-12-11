@@ -1,4 +1,4 @@
-FROM registry.redhat.io/ubi9/go-toolset:latest@sha256:831fdebca4c476fd1346372cb956d3080f9b6f438100c49f88088791dd3f5b92 as builder
+FROM registry.redhat.io/ubi9/go-toolset:latest@sha256:87df76b7a413e22ea68c47bf6543ad08137d8842eabfe8c35a40bd13fe59f2c2 as builder
 ENV CGO_ENABLED=1 \
     GOEXPERIMENT=strictfipsruntime
 
@@ -31,7 +31,7 @@ RUN case "$(uname -m)" in s390x) export CFLAGS="-Wno-error=string-compare" ;; es
     FIPS_FEATURE=$(case "$(uname -m)" in s390x) echo "" ;; *) echo "--features fips" ;; esac) && \
     cd /tmp/tuftool && cargo build --release $FIPS_FEATURE
 
-FROM registry.access.redhat.com/ubi9/ubi:latest@sha256:737372cd5a3c4df27e642c932737787c1374241ba616b1dea5277e1a8264f252 as deploy
+FROM registry.access.redhat.com/ubi9/ubi:latest@sha256:b53a088876cc7b894a4facb45f9e9833bd13f33c017208932ad24d263314c7b9 as deploy
 
 COPY --from=builder /tmp/tuftool/target/release/tuftool /usr/bin/
 COPY licenses/LICENSE-APACHE /licenses/license.txt
