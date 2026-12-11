@@ -3,7 +3,7 @@ FROM --platform=linux/arm64   quay.io/securesign/cli-tuftool@sha256:9867c70fa91c
 FROM --platform=linux/ppc64le quay.io/securesign/cli-tuftool@sha256:0f6f0c6d89cc4ae8e63a2ace026f824924f8c842f61846d3ff9f635354e30a1e AS build-ppc64le
 FROM --platform=linux/s390x   quay.io/securesign/cli-tuftool@sha256:b443164c61282304404173a5e92f564edc6a86a4912e32703226fd39486200e3 AS build-s390x
 
-FROM registry.redhat.io/ubi9/go-toolset:latest@sha256:831fdebca4c476fd1346372cb956d3080f9b6f438100c49f88088791dd3f5b92 AS packager
+FROM registry.redhat.io/ubi9/go-toolset:latest@sha256:87df76b7a413e22ea68c47bf6543ad08137d8842eabfe8c35a40bd13fe59f2c2 AS packager
 USER root
 RUN mkdir -p /binaries
 
@@ -24,7 +24,7 @@ RUN tar -czf /binaries/tuftool_linux_s390x.tar.gz -C /tmp tuftool && \
     rm /tmp/tuftool
 
 # Final minimal image with all binaries
-FROM registry.redhat.io/ubi9/ubi-minimal@sha256:d529488be6796da23a6957df54c1ba7319372de0b1e35f941626998ccdbcfa2b
+FROM registry.redhat.io/ubi9/ubi-minimal@sha256:969c614c9128a36df6652a1b2a4e8cd20f3bb8ee0e95b4a2942389d374e82d74
 
 LABEL description="Flat image containing tuftool CLI binary for CDN distribution"
 LABEL io.k8s.description="Flat image containing tuftool CLI binary for CDN distribution"
