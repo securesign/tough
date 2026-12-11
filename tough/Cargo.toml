@@ -21,7 +21,7 @@ globset = { version = "0.4" }
 hex = "0.4"
 log = "0.4"
 olpc-cjson = { version = "0.1", path = "../olpc-cjson" }
-pem = "3"
+pem = "4"
 percent-encoding = "2"
 reqwest = { version = "0.12", optional = true, default-features = false, features = ["stream"] }
 rustls = "0.23"
@@ -37,13 +37,13 @@ typed-path = "0.9"
 # https://github.com/aws/aws-lc-rs/issues/468
 untrusted = "0.7.1"
 url = "2"
-walkdir = "2"
+walkdir = "3"
 itertools = "0.13.0"
 indexmap = { version = "2.5.0", features = ["serde"] }
 
 [dev-dependencies]
 failure-server = { path = "../integ/failure-server" }
-hex-literal = "0.4"
+hex-literal = "1.0"
 httptest = "0.16"
 maplit = "1"
 tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread"] }
